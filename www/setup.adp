@@ -1,7 +1,7 @@
 <master>
 <property name="doc(title)">Multi Factor Authentication Setup</property>
 <property name="context">@context;literal@</property>
-  
+<property name="focus">otp.code</property></if>  
 
 <h2>Multi Factor Authentication Setup</h2>
 
@@ -11,7 +11,7 @@
 </if>
 
 <div>
-<form method="post" action="/mfa/verify">
+<form name="otp" method="post" action="/mfa/verify">
   Insert the app generated code: <input type="text" name="code"/>
   <input type="submit" value="Verify"/>
 </form>
