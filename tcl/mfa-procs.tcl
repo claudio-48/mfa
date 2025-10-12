@@ -123,12 +123,12 @@ ad_proc -private mfa::totp_check {} {
 } {
 
     set url [ad_conn url]
-    ns_log notice "\nmfa::totp_check processing $url"
+    #ns_log notice "\nmfa::totp_check processing $url"
     
     set user_id [ad_conn user_id]
 
     if {![string is integer $user_id] && $user_id > 0} {
-	ns_log notice "\nmfa::totp_check user $user_id not logged in"
+	#ns_log notice "\nmfa::totp_check user $user_id not logged in"
 	# user is not logged in: let's go
 	return filter_ok
     }
@@ -136,7 +136,7 @@ ad_proc -private mfa::totp_check {} {
     # user is logged in
     
     if {![mfa::check_if_needed $user_id]} {
-	ns_log notice "mfa::totp_check OTP not needed"	
+	#ns_log notice "mfa::totp_check OTP not needed"	
 	# OTP not required: let's go  
 	return filter_ok
     }
@@ -146,7 +146,7 @@ ad_proc -private mfa::totp_check {} {
 	if {[db_string check_2fa {select '1' from mfa_users where user_id = :user_id} -default "0"]} {
 	    # set OTP authorization to false and let the user go
 	    db_dml auth_false "update mfa_users set authorized_p = 'f' where user_id = :user_id"
-	    ns_log notice "\nmfa::totp_check authorization flag of user $user_id forced to false."
+	    #ns_log notice "\nmfa::totp_check authorization flag of user $user_id forced to false."
 	}
 	return filter_ok
     }
@@ -156,12 +156,12 @@ ad_proc -private mfa::totp_check {} {
     }
     
     if {[db_string otp_check "select authorized_p from mfa_users where user_id = :user_id" -default "0"]} {
-        ns_log notice "\nmfa::totp_check user $user_id is authorized"        
+        #ns_log notice "\nmfa::totp_check user $user_id is authorized"        
 	return filter_ok
     }
 
     # user not authorized: redirect to mfa login page
-    ns_log notice "\nmfa::totp_check user redirected to OTP"    
+    #ns_log notice "\nmfa::totp_check user redirected to OTP"    
     rp_internal_redirect "/packages/mfa/www/setup"
     return filter_return
 

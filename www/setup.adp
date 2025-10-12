@@ -3,7 +3,7 @@
 <property name="context">@context;literal@</property>
   
 
-<h2>Two Factor Authentication Setup</h2>
+<h2>Multi Factor Authentication Setup</h2>
 
 <if @qrcode_p;noquote@ true and @verified_p@ false>
   <p>Please scan the QR code with Google Authenticator or Authy:</p>

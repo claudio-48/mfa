@@ -13,7 +13,7 @@ set user_id [auth::require_login]
 set admin_p [acs_user::site_wide_admin_p -user_id $user_id]
 
 set page_title $title
-set context $page_title
+set context {}
 
 if {![db_0or1row get_user "select verified_p, authorized_p from mfa_users where user_id = :user_id"]} {
     set verified_p   "f"
@@ -59,11 +59,12 @@ ad_form -name mfa \
 } -on_submit {
 
     if {$mfa_p} {
-	set return_url /mfa/setup
 	if {$verified_p} {
 	    set message "You were already using the MFA"
+	    set return_url /
 	} else {
 	    set message "You have chosen to use MFA."
+	    set return_url /mfa/setup	    
 	}
     } else {
 	set return_url /

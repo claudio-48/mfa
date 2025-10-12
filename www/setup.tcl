@@ -3,11 +3,11 @@ ad_page_contract {
 }
 
 auth::require_login
-set context [list "Multi Factor Authentication Setup"]
+set context [list "Setup"]
 set user_id [ad_conn user_id]
 
 if {[db_0or1row get_secret "select secret, verified_p from mfa_users where user_id = :user_id"]} {
-    ns_log notice "\nsetup user exists verified_p=$verified_p secret:$secret"
+    #ns_log notice "\nsetup user exists verified_p=$verified_p secret:$secret"
     if {$verified_p} {
         set qrcode_p 0  ; # already verified, qrcode not needed
     } else {
@@ -18,7 +18,7 @@ if {[db_0or1row get_secret "select secret, verified_p from mfa_users where user_
 } else {
     # no data in the mfa_users.  initialize user
     set verified_p 0
-    ns_log notice "\nsetup user doesn't exists"
+    #ns_log notice "\nsetup user doesn't exists"
     set secret [mfa::init_user $user_id]
     # creates the qrcode
     mfa::generate_qrcode -user_id $user_id -secret $secret

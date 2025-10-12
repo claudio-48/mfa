@@ -7,6 +7,9 @@ ad_page_contract {
 set user_id [ad_conn user_id]
 set secret [db_string get_secret {select secret from mfa_users where user_id = :user_id} -default ""]
 
+# the qrcode file is no more needed
+file delete "[acs_root_dir]/packages/mfa/www/tmp/mfa_qr_${user_id}.png"
+
 if {[mfa::verify -secret $secret -code $code]} {
 
     # authorize the user for the current session
