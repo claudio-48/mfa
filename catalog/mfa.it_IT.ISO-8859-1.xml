@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<message_catalog package_key="mfa" locale="it_IT" charset="ISO-8859-1">
+
+  <msg key="lt_Do_you_want_to_use_th">Vuoi utilizzare la MFA?</msg>
+  <msg key="lt_If_you_select_Yes_you">Se scegli &#39;Si&#39; verrai indirizzato alla pagina di  setup della MFA, altrimenti alla Home Page.</msg>
+  <msg key="lt_Multi_Factor_Authenti">Autenticazione a due fattori</msg>
+  <msg key="lt_Sorry_you_have_to_be_">Spiacente, ma devi essere un &#39;admin&#39; per commutare il parametro &#39;enforce_2fa&#39;.</msg>
+  <msg key="lt_The_Code_is_not_valid">Il codice OTP non è valido, riprova.</msg>
+  <msg key="lt_The_parameter_has_bee">Il parametro è stato commutato come richiesto.</msg>
+  <msg key="lt_You_are_a_verified_bu">Sei un utente verificato, ma non ancora autorizzato all&#39;uso della MFA.</msg>
+  <msg key="lt_You_are_already_a_ver">Sei già un utente verificato e autorizzato della MFA.</msg>
+  <msg key="lt_You_are_not_a_verifie">Non sei ancora un utente verificato per la MFA.</msg>
+  <msg key="lt_You_can_opt_out_from_">Puoi rinunciare all&#39;uso della MFA scegliendo &#39;No&#39; nel form qui sotto.</msg>
+  <msg key="lt_You_can_start_using_i">Puoi iniziare ad usare la MFA scegliendo &#39;Si&#39; nel form qui sotto.</msg>
+  <msg key="lt_You_have_chosen_to_us">Hai scelto di usare la MFA.</msg>
+  <msg key="lt_You_were_already_usin">Stavi già usando la MFA</msg>
+  <msg key="lt_You_were_not_using_th">Tu non stavi utilizzando la MFA.</msg>
+  <msg key="lt_You_were_using_the_MF">Stavi usando la MFA e la tua chiave segreta è stata cancellata.</msg>
+  <msg key="Please_choose_one">Scegli</msg>
+  <msg key="The">Il parametro è stato commutato come richiesto.</msg>
+  <msg key="Yes">Si</msg>
+</message_catalog>

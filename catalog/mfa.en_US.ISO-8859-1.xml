@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<message_catalog package_key="mfa" locale="en_US" charset="ISO-8859-1">
+
+  <msg key="lt_Do_you_want_to_use_th">Do you want to use the MFA?</msg>
+  <msg key="lt_If_you_select_Yes_you">If you select &#39;Yes&#39; you will be redirected to the MFA setup page, else to the site&#39;s Home Page</msg>
+  <msg key="lt_mfaDo_you_want_to_use">mfa.Do you want to use the MFA?]}}
+    {help_text [list &lt;#_ mfa.If you select &#34;Yes&#34; you will be redirected to the MFA setup page, else to the site&#39;s Home Page</msg>
+  <msg key="lt_Multi_Factor_Authenti">Multi Factor Authentication</msg>
+  <msg key="lt_Sorry_you_have_to_be_">Sorry, you have to be an admin to toggle the parameter.</msg>
+  <msg key="lt_The_Code_is_not_valid">The Code is not valid, retry.</msg>
+  <msg key="lt_The_parameter_has_bee">The parameter has been changed as required.</msg>
+  <msg key="lt_You_are_a_verified_bu">You are a verified but not yet authorized user of the MFA.</msg>
+  <msg key="lt_You_are_already_a_ver">You are already a verified and authorized user of the MFA.</msg>
+  <msg key="lt_You_are_not_a_verifie">You are not a verified user of the MFA.</msg>
+  <msg key="lt_You_can_opt_out_from_">You can opt out from the MFA by selecting &#39;No&#39; in the form below.</msg>
+  <msg key="lt_You_can_start_using_i">You can start using it by selecting &#39;Yes&#39; in the form below.</msg>
+  <msg key="lt_You_have_chosen_to_us">You have chosen to use MFA.</msg>
+  <msg key="lt_You_were_already_usin">You were already using the MFA</msg>
+  <msg key="lt_You_were_not_using_th">You were not using the MFA.</msg>
+  <msg key="lt_You_were_using_the_MF">You were using the MFA and your secret has been deleted.</msg>
+  <msg key="Please_choose_one">Please choose one</msg>
+  <msg key="Please_chose_one">Please chose one</msg>
+  <msg key="The">parameter has been changed as required.</msg>
+  <msg key="Yes">Yes</msg>
+</message_catalog>

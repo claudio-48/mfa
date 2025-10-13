@@ -31,7 +31,6 @@ if {[mfa::verify -secret $secret -code $code]} {
         where user_id = :user_id
     }
 
-    #ad_return_complaint 1 "The Code is not valid, retry."
     set errmsg {<p class="text-bg-danger">The Code is not valid, retry.</p>}
     ad_returnredirect -html -message $errmsg /mfa/setup
 }

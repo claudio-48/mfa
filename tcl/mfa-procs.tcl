@@ -4,17 +4,6 @@ ad_library {
 
 namespace eval mfa {}
 
-ad_proc -private mfa::parameter_get {} {
-    Temporary proc to bypass parameter::get_from_package_key not working.
-} {
-    set parameter_id [db_string -cache_key mfa_param get_parameter "
-        select parameter_id from apm_parameters
-        where package_key = 'mfa'
-          and parameter_name = 'enforce_2fa_p'" -default "0"]
-
-    return [db_string get_value "select attr_value from apm_parameter_values where parameter_id = :parameter_id" -default "0"]
-}
-
 ad_proc -private mfa::generate_secret {} {
     Generate the secret Base32
 } {
@@ -40,12 +29,13 @@ ad_proc -private mfa::init_user {user_id} {
 ad_proc -private mfa::generate_qrcode {
     -user_id:required
     -secret:required
-    {-issuer "OASI software"}
     
 } {
     Creates the qrcode as a png file for the user
 } {
+
     # generates URI otpauth
+    set issuer [parameter::get_from_package_key -package_key mfa -parameter issuer]    
     set account_name "${user_id}@[ad_conn peeraddr]"
     set uri "otpauth://totp/${issuer}:${account_name}?secret=$secret&issuer=$issuer&digits=6"
 
@@ -109,7 +99,7 @@ ad_proc -private mfa::check_if_needed {
 } {
     Checks if the user chose to use the 2FA or if the 2FA is enforced for all users
 } {
-    if {[mfa::parameter_get]} {
+    if {[parameter::get_from_package_key -package_key mfa -parameter enforce_2fa]} {
 	# 2FA required for all users
 	return 1
     } else {

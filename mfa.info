@@ -5,7 +5,7 @@
     <package-name>MFA Authentication</package-name>
     <pretty-plural>Multi Factor Authentication</pretty-plural>
     <initial-install-p>f</initial-install-p>
-    <singleton-p>f</singleton-p>
+    <singleton-p>t</singleton-p>
     <implements-subsite-p>f</implements-subsite-p>
     <inherit-templates-p>t</inherit-templates-p>
 
@@ -22,7 +22,8 @@
         <callbacks>
         </callbacks>
         <parameters>
-            <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="enforce_2fa_p"  default="0" description="The parameter determines whether the 2FA is mandatory for all users (0=No, 1=yes)." section_name="MFA"/>
+            <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="enforce_2fa"  default="0" description="The parameter determines whether the 2FA is mandatory for all users (0=No, 1=yes)."/>
+            <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="issuer"  default="OASI software" description="Name of the service or the publisher. This will will identify the service in Google Authenticator."/>
         </parameters>
 
     </version>
