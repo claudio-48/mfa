@@ -99,7 +99,7 @@ ad_proc -private mfa::check_if_needed {
 } {
     Checks if the user chose to use the 2FA or if the 2FA is enforced for all users
 } {
-    if {[mfa::parameter_get]} {
+    if {[parameter::get_from_package_key -package_key mfa -parameter enforce_2fa]} {
 	# 2FA required for all users
 	return 1
     } else {

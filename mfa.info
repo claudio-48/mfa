@@ -5,7 +5,7 @@
     <package-name>MFA Authentication</package-name>
     <pretty-plural>Multi Factor Authentication</pretty-plural>
     <initial-install-p>f</initial-install-p>
-    <singleton-p>f</singleton-p>
+    <singleton-p>t</singleton-p>
     <implements-subsite-p>f</implements-subsite-p>
     <inherit-templates-p>t</inherit-templates-p>
 
