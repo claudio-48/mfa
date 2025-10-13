@@ -6,14 +6,14 @@ ad_page_contract {
 }
 
 if {[acs_user::site_wide_admin_p -user_id [ad_conn user_id]]} {
-    if {[mfa::parameter_get]} {
-	parameter::set_from_package_key -package_key mfa -parameter enforce_2fa_p -value "0"
+    if {[parameter::get_from_package_key -package_key mfa -parameter enforce_2fa]} {
+	parameter::set_from_package_key -package_key mfa -parameter enforce_2fa -value "0"
     } else {
-	parameter::set_from_package_key -package_key mfa -parameter enforce_2fa_p -value "1"
+	parameter::set_from_package_key -package_key mfa -parameter enforce_2fa -value "1"
     }
-    set message "The parameter has been changed as required."
+    set message "[_ mfa.lt_The_parameter_has_bee]"
 } else {
-    set message "Sorry, you have to be an admin to toggle the parameter."
+    set message "[_ mfa.lt_Sorry_you_have_to_be_]"
 }
 
 ad_returnredirect -message "$message" /mfa/

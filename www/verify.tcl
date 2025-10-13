@@ -31,5 +31,5 @@ if {[mfa::verify -secret $secret -code $code]} {
         where user_id = :user_id
     }
 
-    ad_return_complaint 1 "The Code is not valid, retry."
+    ad_return_complaint 1 "[_ mfa.lt_The_Code_is_not_valid]"
 }
