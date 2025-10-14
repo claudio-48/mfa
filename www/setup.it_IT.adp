@@ -1,7 +1,7 @@
 <master>
 <property name="doc(title)">Autenticazione a due fattori (MFA) Setup</property>
 <property name="context">@context;literal@</property>
-  
+<property name="focus">otp.code</property></if>    
 
 <h2>Autenticazione a due fattori - Setup</h2>
 

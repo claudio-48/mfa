@@ -15,7 +15,7 @@ set admin_p [acs_user::site_wide_admin_p -user_id $user_id]
 set page_title $title
 set context {}
 
-if {![db_0or1row get_user "select verified_p, authorized_p from mfa_users where user_id = :user_id"]} {
+if {![db_0or1row get_user_data "select verified_p, authorized_p from mfa_users where user_id = :user_id"]} {
     set verified_p   "f"
     set authorized_p "f"
 }
@@ -71,7 +71,7 @@ ad_form -name mfa \
 	if {$verified_p} {
 	    set message "[_ mfa.lt_You_were_using_the_MF]"
 	    # delete the user row 
-	    db_dml auth_off "delete from mfa_users where user_id = :user_id"
+	    db_dml delete_user_data "delete from mfa_users where user_id = :user_id"
 	} else {
 	    set message "[_ mfa.lt_You_were_not_using_th]"
 	}

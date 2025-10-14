@@ -131,13 +131,13 @@ ad_proc -private mfa::totp_check {} {
 	return filter_ok
     }
 
+    # MFA is needed
+    
     if {[string match /register* $url]} {
-	# let the user login and logout
-	if {[db_string check_2fa {select '1' from mfa_users where user_id = :user_id} -default "0"]} {
-	    # set OTP authorization to false and let the user go
-	    db_dml auth_false "update mfa_users set authorized_p = 'f' where user_id = :user_id"
-	    #ns_log notice "\nmfa::totp_check authorization flag of user $user_id forced to false."
-	}
+ 	# let the user login and logout
+	# set OTP authorization to false and let the user go
+	db_dml mark_as_not_authorized "update mfa_users set authorized_p = 'f' where user_id = :user_id"
+	#ns_log notice "\nmfa::totp_check authorization flag of user $user_id forced to false."
 	return filter_ok
     }
 
@@ -145,7 +145,7 @@ ad_proc -private mfa::totp_check {} {
 	return filter_ok
     }
     
-    if {[db_string otp_check "select authorized_p from mfa_users where user_id = :user_id" -default "0"]} {
+    if {[db_string check_if_authorized "select authorized_p from mfa_users where user_id = :user_id" -default "0"]} {
         #ns_log notice "\nmfa::totp_check user $user_id is authorized"        
 	return filter_ok
     }

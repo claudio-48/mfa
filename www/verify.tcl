@@ -13,7 +13,7 @@ file delete "[acs_root_dir]/packages/mfa/www/tmp/mfa_qr_${user_id}.png"
 if {[mfa::verify -secret $secret -code $code]} {
 
     # authorize the user for the current session
-    db_dml mark_authorized {
+    db_dml mark_as_authorized {
         update mfa_users set
 	  verified_p   = 't',
 	  authorized_p = 't'   	  -- mark status as authorized for the current session
@@ -25,7 +25,7 @@ if {[mfa::verify -secret $secret -code $code]} {
 } else {
 
     # don't authorize the user for the current session
-    db_dml mark_not_authorized {
+    db_dml mark_as_not_authorized {
         update mfa_users set
 	  authorized_p = 'f'   	  -- mark status as not authorized for the current session
         where user_id = :user_id
