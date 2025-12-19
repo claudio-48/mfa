@@ -17,6 +17,5 @@
 </form>
 </div>
 <div>
-  <p>If you can't enter a valid code, for example because you lost your smartphone, visit the
-    <a href="/mfa/">MFA home page</a> and select No.</p>
+  <p>If you can't enter a valid code, for example because you lost your smartphone, please contact the administrator.</p>
 </div>

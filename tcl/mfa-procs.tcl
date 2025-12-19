@@ -21,8 +21,8 @@ ad_proc -private mfa::init_user {user_id} {
 
     # store the user as not verified and not authorized
     db_dml insert_mfa_user "
-            insert into mfa_users (user_id, secret, verified_p, authorized_p)
-            values (:user_id, :secret, 'f', 'f')"
+            insert into mfa_users (user_id, secret, verified_p)
+            values (:user_id, :secret, 'f')"
     return $secret
 }
 
@@ -36,7 +36,7 @@ ad_proc -private mfa::generate_qrcode {
 
     # generates URI otpauth
     set issuer [parameter::get_from_package_key -package_key mfa -parameter issuer]    
-    set account_name "${user_id}@[ad_conn peeraddr]"
+    set account_name [db_1row get_username "select username from users where user_id = :user_id"]
     set uri "otpauth://totp/${issuer}:${account_name}?secret=$secret&issuer=$issuer&digits=6"
 
     # generates the QR code PNG
@@ -117,9 +117,11 @@ ad_proc -private mfa::totp_check {} {
     
     set user_id [ad_conn user_id]
 
+    set session_id [ad_conn session_id]
+    
     if {![string is integer $user_id] && $user_id > 0} {
-	#ns_log notice "\nmfa::totp_check user $user_id not logged in"
-	# user is not logged in: let's go
+	#ns_log notice "\nmfa::totp_check user $user_id logged in"
+	# user is logged in: let's go
 	return filter_ok
     }
 
@@ -136,16 +138,16 @@ ad_proc -private mfa::totp_check {} {
     if {[string match /register* $url]} {
  	# let the user login and logout
 	# set OTP authorization to false and let the user go
-	db_dml mark_as_not_authorized "update mfa_users set authorized_p = 'f' where user_id = :user_id"
-	#ns_log notice "\nmfa::totp_check authorization flag of user $user_id forced to false."
+	ad_set_client_property mfa authorized_p "f"
+	#ns_log notice "\nmfa::totp_check authorization user $user_id marked as not authorized for session $session_id."
 	return filter_ok
     }
 
     if {[string match /mfa/* $url]} {
 	return filter_ok
     }
-    
-    if {[db_string check_if_authorized "select authorized_p from mfa_users where user_id = :user_id" -default "0"]} {
+
+    if {[ad_get_client_property -default "f" mfa authorized_p]} {
         #ns_log notice "\nmfa::totp_check user $user_id is authorized"        
 	return filter_ok
     }

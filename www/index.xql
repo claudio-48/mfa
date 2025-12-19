@@ -4,7 +4,6 @@
 <fullquery name="get_user_data">      
       <querytext>
           select verified_p
-	       , authorized_p
 	  from mfa_users
 	  where user_id = :user_id
       </querytext>

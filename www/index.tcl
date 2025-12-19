@@ -10,14 +10,17 @@ auth::require_login
 set title "[_ mfa.lt_Multi_Factor_Authenti]"
 
 set user_id [auth::require_login]
+set session_id [ad_conn session_id] 
 set admin_p [acs_user::site_wide_admin_p -user_id $user_id]
 
 set page_title $title
 set context {}
 
-if {![db_0or1row get_user_data "select verified_p, authorized_p from mfa_users where user_id = :user_id"]} {
+if {![db_0or1row get_user_data "select verified_p from mfa_users where user_id = :user_id"]} {
     set verified_p   "f"
     set authorized_p "f"
+} else {
+    set authorized_p [ad_get_client_property -default "f" mfa authorized_p]
 }
 
 set user_status {}

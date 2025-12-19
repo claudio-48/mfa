@@ -17,6 +17,5 @@
 </form>
 </div>
 <div>
-  <p>Se non riesci a digitare un codice valido, ad esempio perché hai perso il tuo smartphone, puoi tornare
-    alla seguente <a href="/mfa/">pagina</a> e sceglier 'No'.</p>
+  <p>Se non riesci a digitare un codice valido, ad esempio perché hai perso il tuo smartphone, contatta l'assistenza.</p>
 </div>
