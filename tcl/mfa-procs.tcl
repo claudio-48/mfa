@@ -35,8 +35,8 @@ ad_proc -private mfa::generate_qrcode {
 } {
 
     # generates URI otpauth
-    set issuer [parameter::get_from_package_key -package_key mfa -parameter issuer]    
-    set account_name [db_1row get_username "select username from users where user_id = :user_id"]
+    set issuer [ad_urlencode [parameter::get_from_package_key -package_key mfa -parameter issuer]]
+    set account_name [ad_urlencode [db_1row get_username "select username from users where user_id = :user_id"]]
     set uri "otpauth://totp/${issuer}:${account_name}?secret=$secret&issuer=$issuer&digits=6"
 
     # generates the QR code PNG
