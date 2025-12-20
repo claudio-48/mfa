@@ -3,9 +3,9 @@
 
 <fullquery name="get_username">      
       <querytext>
-          select username
-	  from users
-	  where user_id = :user_id
+          select email
+	  from parties
+	  where party_id = :user_id
       </querytext>
 </fullquery>
 

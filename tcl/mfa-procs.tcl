@@ -35,10 +35,10 @@ ad_proc -private mfa::generate_qrcode {
 } {
 
     # generates URI otpauth
-    set issuer [ad_urlencode [parameter::get_from_package_key -package_key mfa -parameter issuer]]
-    set account_name [ad_urlencode [db_1row get_username "select username from users where user_id = :user_id"]]
+    set issuer [parameter::get_from_package_key -package_key mfa -parameter issuer]
+    set account_name [db_string get_username "select email from parties where party_id = :user_id"]
     set uri "otpauth://totp/${issuer}:${account_name}?secret=$secret&issuer=$issuer&digits=6"
-
+    ns_log notice "\nmfa::generate_qrcode URI=$uri"
     # generates the QR code PNG
     set png_path "[acs_root_dir]/packages/mfa/www/tmp/mfa_qr_${user_id}.png"
     exec qrencode -o $png_path $uri
