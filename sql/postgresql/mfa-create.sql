@@ -7,7 +7,7 @@ create table mfa_users (
                 on delete cascade,
     secret      varchar(64) not null,
     -- false until the user enters a valid OTP during setup
-    verified_p   boolean default 'f',
+    verified_p   boolean default 'f'
 );
 
 
